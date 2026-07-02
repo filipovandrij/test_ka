@@ -1,9 +1,6 @@
 .weather-block {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: var(--space-md);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
@@ -37,29 +34,42 @@
 
 .toggle-group {
   display: inline-flex;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--color-surface-alt);
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 3px;
 }
 
 .toggle-group__btn {
   border: none;
   background: transparent;
   color: var(--color-text-muted);
-  padding: 8px 14px;
+  padding: 7px 15px;
+  border-radius: calc(var(--radius-md) - 4px);
   font-weight: 600;
   font-size: 0.875rem;
-  transition: background-color var(--transition), color var(--transition);
+  transition:
+    background var(--transition),
+    color var(--transition),
+    box-shadow var(--transition),
+    transform 0.15s ease;
 }
 
-.toggle-group__btn:hover {
+.toggle-group__btn:hover:not(.toggle-group__btn--active) {
   color: var(--color-text);
+  background: var(--glass-bg-subtle);
+}
+
+.toggle-group__btn:active {
+  transform: scale(0.97);
 }
 
 .toggle-group__btn--active {
-  background: var(--color-primary);
   color: #fff;
+  background: linear-gradient(180deg, var(--glass-primary), var(--glass-primary-hover));
+  box-shadow:
+    0 4px 12px rgba(37, 99, 235, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .weather-block__content {
@@ -76,18 +86,23 @@
   justify-content: center;
   text-align: center;
   padding: var(--space-lg);
-  border: 1px dashed var(--color-border);
   border-radius: var(--radius-md);
   color: var(--color-text-muted);
 }
 
+.weather-block__placeholder {
+  border-style: dashed;
+}
+
 .weather-block__error {
   color: var(--color-danger);
-  border-color: var(--color-danger-soft);
-  background: var(--color-danger-soft);
 }
 
 @media (max-width: 640px) {
+  .weather-block {
+    padding: var(--space-md);
+  }
+
   .weather-block__actions {
     width: 100%;
     justify-content: space-between;

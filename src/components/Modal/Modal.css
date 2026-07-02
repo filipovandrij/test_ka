@@ -18,10 +18,7 @@
 .modal__dialog {
   position: relative;
   width: min(100%, 420px);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-xl);
   padding: var(--space-lg);
 }
 
@@ -58,6 +55,5 @@
   justify-content: space-between;
   gap: var(--space-sm);
   padding: var(--space-sm) var(--space-md);
-  background: var(--color-surface-alt);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
 }

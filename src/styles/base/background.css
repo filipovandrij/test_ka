@@ -1,0 +1,51 @@
+body {
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before,
+body::after,
+#root::before {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(90px);
+  opacity: 0.55;
+  transition: opacity var(--transition);
+}
+
+body::before {
+  width: min(55vw, 520px);
+  height: min(55vw, 520px);
+  top: -12%;
+  right: -8%;
+  background: var(--orb-1);
+}
+
+body::after {
+  width: min(50vw, 460px);
+  height: min(50vw, 460px);
+  bottom: -10%;
+  left: -8%;
+  background: var(--orb-2);
+}
+
+#root::before {
+  width: min(40vw, 360px);
+  height: min(40vw, 360px);
+  top: 38%;
+  left: 42%;
+  transform: translate(-50%, -50%);
+  background: var(--orb-3);
+  opacity: 0.35;
+}
+
+[data-theme='night'] body::before,
+[data-theme='night'] body::after,
+[data-theme='night'] #root::before {
+  opacity: 0.28;
+}

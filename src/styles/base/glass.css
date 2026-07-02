@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Liquid glass system (iOS-style frosted material)
+   --------------------------------------------------------------------------
+   - translucent fill + saturated backdrop blur
+   - crisp gradient stroke (padding-box / border-box technique)
+   - specular top-edge highlight via ::before sheen
+   ========================================================================== */
+
+.glass,
+.header,
+.weather-block,
+.weather-card,
+.temperature-chart,
+.modal__dialog,
+.city-autocomplete__dropdown,
+.toggle-group,
+.app-controls__group,
+.weather-card__stat,
+.modal__favorite-item,
+.app__empty,
+.weather-block__placeholder {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background:
+    var(--glass-sheen) padding-box,
+    var(--glass-bg) padding-box,
+    var(--glass-border-gradient) border-box;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+}
+
+/* Specular sheen — thin bright arc along the top edge */
+.glass::before,
+.header::before,
+.weather-block::before,
+.weather-card::before,
+.temperature-chart::before,
+.modal__dialog::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0) 40%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+[data-theme='night'] .glass::before,
+[data-theme='night'] .header::before,
+[data-theme='night'] .weather-block::before,
+[data-theme='night'] .weather-card::before,
+[data-theme='night'] .temperature-chart::before,
+[data-theme='night'] .modal__dialog::before {
+  opacity: 0.4;
+}
+
+/* Elevation variants */
+.glass--strong,
+.header,
+.weather-block,
+.modal__dialog,
+.city-autocomplete__dropdown {
+  background:
+    var(--glass-sheen) padding-box,
+    var(--glass-bg-strong) padding-box,
+    var(--glass-border-gradient) border-box;
+  backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
+}
+
+.glass--nested,
+.weather-card,
+.temperature-chart,
+.weather-card__stat,
+.modal__favorite-item,
+.toggle-group,
+.app-controls__group {
+  background:
+    var(--glass-sheen) padding-box,
+    var(--glass-bg-nested) padding-box,
+    var(--glass-border-gradient) border-box;
+  backdrop-filter: blur(var(--glass-blur-light)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light)) saturate(var(--glass-saturate));
+}
+
+.glass--subtle,
+.weather-block__placeholder,
+.app__empty {
+  background:
+    var(--glass-bg-subtle) padding-box,
+    var(--glass-border-gradient) border-box;
+}
+
+/* Inputs — glass field */
+.city-autocomplete__input {
+  border: 1px solid transparent;
+  background:
+    var(--glass-bg) padding-box,
+    var(--glass-border-gradient) border-box;
+  backdrop-filter: blur(var(--glass-blur-light)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-highlight);
+}
+
+.city-autocomplete__input:focus {
+  background:
+    var(--glass-bg-strong) padding-box,
+    var(--glass-border-gradient) border-box;
+  box-shadow: var(--glass-highlight), 0 0 0 4px var(--color-primary-soft);
+}
+
+.city-autocomplete__option:hover {
+  background: var(--color-primary-soft);
+}
+
+/* ==========================================================================
+   Modal backdrop
+   ========================================================================== */
+.modal__backdrop {
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+}
+
+/* ==========================================================================
+   Favorite highlight
+   ========================================================================== */
+.weather-card--favorite {
+  box-shadow:
+    var(--glass-shadow),
+    var(--glass-highlight),
+    0 0 0 1px rgba(245, 158, 11, 0.4),
+    0 0 28px rgba(245, 158, 11, 0.18);
+}
+
+.weather-block__error {
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: var(--color-danger-soft);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  color: var(--color-danger);
+}

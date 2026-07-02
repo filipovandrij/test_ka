@@ -1,26 +1,46 @@
 .tabs {
-  display: flex;
-  gap: var(--space-sm);
+  display: inline-flex;
+  gap: var(--space-xs);
   margin-bottom: var(--space-lg);
-  border-bottom: 1px solid var(--color-border);
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background:
+    var(--glass-bg) padding-box,
+    var(--glass-border-gradient) border-box;
+  backdrop-filter: blur(var(--glass-blur-light)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
 }
 
 .tabs__item {
   border: none;
   background: transparent;
   color: var(--color-text-muted);
-  padding: var(--space-sm) var(--space-md);
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
+  padding: 9px 18px;
+  border-radius: calc(var(--radius-lg) - 5px);
   font-weight: 600;
-  transition: color var(--transition), border-color var(--transition);
+  letter-spacing: -0.01em;
+  transition:
+    color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition),
+    transform 0.15s ease;
 }
 
-.tabs__item:hover {
+.tabs__item:hover:not(.tabs__item--active) {
   color: var(--color-text);
+  background: var(--glass-bg-subtle);
+}
+
+.tabs__item:active {
+  transform: scale(0.97);
 }
 
 .tabs__item--active {
-  color: var(--color-primary);
-  border-bottom-color: var(--color-primary);
+  color: #fff;
+  background: linear-gradient(180deg, var(--glass-primary), var(--glass-primary-hover));
+  box-shadow:
+    0 4px 14px rgba(37, 99, 235, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }

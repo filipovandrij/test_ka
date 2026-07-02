@@ -1,8 +1,6 @@
 .temperature-chart {
-  background: var(--color-surface-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
 }
 
 .temperature-chart--empty {
@@ -16,6 +14,7 @@
   margin-bottom: var(--space-md);
   font-size: 0.9375rem;
   color: var(--color-text-muted);
+  font-weight: 600;
 }
 
 .temperature-chart__canvas {
@@ -23,6 +22,10 @@
 }
 
 @media (max-width: 480px) {
+  .temperature-chart {
+    padding: var(--space-md);
+  }
+
   .temperature-chart__canvas {
     height: 200px;
   }
