@@ -1,0 +1,29 @@
+.temperature-chart {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.temperature-chart--empty {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.temperature-chart__title {
+  margin-bottom: var(--space-md);
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.temperature-chart__canvas {
+  height: 240px;
+}
+
+@media (max-width: 480px) {
+  .temperature-chart__canvas {
+    height: 200px;
+  }
+}

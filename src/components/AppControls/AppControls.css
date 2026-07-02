@@ -1,0 +1,37 @@
+.app-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.app-controls__group {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-surface-alt);
+}
+
+.app-controls__btn {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  padding: 6px 12px;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.app-controls__btn:hover {
+  color: var(--color-text);
+  background: var(--color-primary-soft);
+}
+
+.app-controls__btn--active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.app-controls__btn--active:hover {
+  background: var(--color-primary-hover);
+  color: #fff;
+}

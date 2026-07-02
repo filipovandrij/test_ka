@@ -1,0 +1,14 @@
+.app__top-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+
+.app__limit {
+  text-align: center;
+  margin-top: var(--space-md);
+  font-size: 0.875rem;
+}

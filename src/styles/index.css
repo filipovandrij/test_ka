@@ -1,0 +1,16 @@
+/* ==========================================================================
+   CSS Architecture
+   --------------------------------------------------------------------------
+   1. Settings   — design tokens (variables)
+   2. Base       — reset, typography, global elements
+   3. Layout     — app shell, container, grid
+   4. Components — BEM blocks (imported per component)
+   5. Utilities  — helpers
+   ========================================================================== */
+
+@import './base/variables.css';
+@import './base/reset.css';
+@import './base/typography.css';
+@import './layout/container.css';
+@import './layout/app.css';
+@import './utilities/helpers.css';
